@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đếm từ 4 ký tự</title>
+</head>
+<body>
+    <h3>Nhập chuỗi:</h3>
+    <input type="text" id="inputString" maxlength="255" style="width: 400px;">
+    <br><br>
+
+    <label>Số từ có 4 ký tự:</label>
+    <input type="text" id="result" readonly>
+    <br><br>
+
+    <button onclick="tim()">Tìm</button>
+    <button onclick="huy()">Hủy bỏ</button>
+
+    <script>
+        function tim() {
+            let input = document.getElementById("inputString").value;
+
+            if (input.length > 255) {
+                alert("Chuỗi không được vượt quá 255 ký tự!");
+                return;
+            }
+
+            let words = input.trim().split(/\s+/);
+            let count = 0;
+
+            for (let word of words) {
+                if (word.length === 4 && word[0].toLowerCase() === 'm') {
+                    count++;
+                }
+            }
+
+            document.getElementById("result").value = count;
+        }
+
+        function huy() {
+            document.getElementById("inputString").value = "";
+            document.getElementById("result").value = "";
+        }
+    </script>
+</body>
+</html>
